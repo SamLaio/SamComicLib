@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0" />
+  <title>線上看書系統</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="app">
+    <header id="topbar" class="topbar">
+      <h1>線上看書系統</h1>
+      <p>支援 CBZ / ZIP / PDF / EPUB 格式。</p>
+    </header>
+
+    <button id="panelToggleBtn" class="panel-toggle hidden" type="button" aria-expanded="true" aria-label="展開書檔來源" title="展開書檔來源">
+      <span id="panelToggleIcon" class="panel-toggle-icon" aria-hidden="true">📚</span>
+    </button>
+
+    <section id="sourcePanel" class="panel">
+      <div class="row">
+        <label for="fileInput" class="label">上傳檔案</label>
+        <input id="fileInput" type="file" accept=".pdf,.epub,.cbz,.zip,application/pdf,application/epub+zip,application/x-cbz,application/zip" />
+        <button id="uploadBtn" type="button">上傳檔案</button>
+      </div>
+    </section>
+
+    <section id="topControls" class="controls controls-top hidden">
+      <div class="group">
+        <button id="tocBtnTop" type="button" class="hidden">目錄</button>
+        <button id="prevBtn" type="button">上一頁</button>
+        <button id="nextBtn" type="button">下一頁</button>
+      </div>
+      <div class="group">
+        <label class="zoom-label" for="zoomSelectTop">縮放</label>
+        <select id="zoomSelectTop" class="zoom-select">
+          <option value="0.2">20%</option>
+          <option value="0.5">50%</option>
+          <option value="1" selected>100%</option>
+          <option value="1.2">120%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+        </select>
+      </div>
+      <div class="group epub-settings hidden" id="epubSettingsTop">
+
+        <label class="zoom-label" for="indentSelectTop">縮排</label>
+        <select id="indentSelectTop" class="zoom-select">
+          <option value="0">無</option>
+          <option value="2em">2 字元</option>
+        </select>
+      </div>
+      <div class="group media-settings hidden" id="mediaSettingsTop">
+        <label class="zoom-label" for="fitSelectTop">超寬圖片處理</label>
+        <select id="fitSelectTop" class="zoom-select">
+          <option value="fit" selected>等比例縮小以符合畫面</option>
+          <option value="original">維持原尺寸 (出現捲軸)</option>
+        </select>
+      </div>
+      <div id="statusText" class="status">尚未載入任何內容</div>
+    </section>
+
+    <section id="viewerWrap" class="viewer-wrap hidden">
+      <div id="viewerNavZones" class="viewer-nav-zones hidden" aria-hidden="true">
+        <button id="viewerPrevZone" class="viewer-nav-zone" type="button" aria-label="上一頁"></button>
+        <div class="viewer-nav-zone viewer-nav-zone-center"></div>
+        <button id="viewerNextZone" class="viewer-nav-zone" type="button" aria-label="下一頁"></button>
+      </div>
+      <div id="emptyState" class="empty">
+        請上傳檔案，或貼上網址後點「載入網址」。
+      </div>
+      <canvas id="pdfCanvas" class="viewer hidden"></canvas>
+      <div id="epubViewer" class="viewer hidden"></div>
+      <img id="cbzImage" class="viewer hidden" alt="CBZ 頁面" />
+
+      <div id="tocOverlay" class="toc-overlay hidden">
+        <div class="toc-header">
+          <h2>目錄</h2>
+          <button id="tocCloseBtn" class="toc-close" type="button" aria-label="關閉目錄">✕</button>
+        </div>
+        <ul id="tocList" class="toc-list"></ul>
+      </div>
+    </section>
+
+    <section id="bottomControls" class="controls controls-bottom hidden">
+      <div class="group">
+        <button id="tocBtnBottom" type="button" class="hidden">目錄</button>
+        <button id="prevBtnBottom" type="button">上一頁</button>
+        <button id="nextBtnBottom" type="button">下一頁</button>
+      </div>
+      <div class="group">
+        <label class="zoom-label" for="zoomSelectBottom">縮放</label>
+        <select id="zoomSelectBottom" class="zoom-select">
+          <option value="0.2">20%</option>
+          <option value="0.5">50%</option>
+          <option value="1" selected>100%</option>
+          <option value="1.2">120%</option>
+          <option value="1.5">150%</option>
+          <option value="2">200%</option>
+        </select>
+      </div>
+      <div class="group epub-settings hidden" id="epubSettingsBottom">
+
+        <label class="zoom-label" for="indentSelectBottom">縮排</label>
+        <select id="indentSelectBottom" class="zoom-select">
+          <option value="0">無</option>
+          <option value="2em">2 字元</option>
+        </select>
+      </div>
+      <div class="group media-settings hidden" id="mediaSettingsBottom">
+        <label class="zoom-label" for="fitSelectBottom">超寬圖片處理</label>
+        <select id="fitSelectBottom" class="zoom-select">
+          <option value="fit" selected>等比例縮小以符合畫面</option>
+          <option value="original">維持原尺寸 (出現捲軸)</option>
+        </select>
+      </div>
+      <div id="statusTextBottom" class="status">尚未載入任何內容</div>
+    </section>
+
+    <button id="themeToggleBtn" class="theme-toggle" type="button" aria-pressed="false" aria-label="切換夜間模式" title="切換夜間模式">
+      <span id="themeIcon" class="theme-icon" aria-hidden="true">☾</span>
+    </button>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/epubjs@0.3.93/dist/epub.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
